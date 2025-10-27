@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+
+<body>
+    <input type="text" id="input" placeholder="Enter City Name">
+    <button id="btn" onclick="CheckWeather()">Check weather</button>
+    <p id="country"></p>
+    <p id="temp"></p>
+    <p id="wind"></p>
+    <p id="cloud"></p>
+    <script>
+     
+        function CheckWeather() {
+            let apiKey = '8d8e259e6e719911e880c51e33e64c7f';
+            let input = document.getElementById('input').value;
+            let city = input;
+            let a = `https://api.openweathermap.org/data/2.5/weather?q=${city}&appid=${apiKey}&units=metric`;
+            let temp = document.getElementById('temp');
+            let wind = document.getElementById('wind');
+            let country = document.getElementById('country');
+            let cloud = document.getElementById('cloud');
+            
+            let b = fetch(a).then((Response) => {
+                return Response.json();
+            }).then((data) => {
+                
+                temp.innerHTML = Math.round(data.main.temp) + '°C';
+                wind.innerHTML = Math.round(data.wind.speed) + 'mph';
+                country.innerHTML = data.sys.country;
+                cloud.innerHTML = data.weather['0'].main;
+            }).catch(err => {
+                alert('Enter valid City Name')
+            });
+        }
+        let input = document.getElementById('input');
+        input.addEventListener('keydown',(e)=>{
+               if (e.key === 'Enter') {
+                CheckWeather()
+               }
+            })
+        // https://openweathermap.org/find?q=Hyderabad#
+    </script>
+</body>
+
+</html>
